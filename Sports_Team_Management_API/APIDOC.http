@@ -1,0 +1,101 @@
+###
+POST http://127.0.0.1:8000/register/
+Content-Type:application/json
+
+{
+    "username":"Ann",
+    "email":"ann@gmail.com",
+    "password":"ann@123"
+}
+
+###
+GET http://127.0.0.1:8000/register/
+Accept:application/json
+
+
+###
+GET http://127.0.0.1:8000/team/
+Accept:application/json
+Authorization:Basic Ann:ann@123
+
+
+###
+GET http://127.0.0.1:8000/team/football/
+Accept:application/json
+Authorization:Basic Ann:ann@123
+
+###
+POST http://127.0.0.1:8000/team/
+Content-Type:application/json
+Authorization:Basic Ann:ann@123
+
+{
+    "team_name": "Ball busters",
+    "sport": "football",
+    "description": "Football team for local tournaments",
+    "team_capacity": 5
+}
+
+
+###
+GET http://127.0.0.1:8000/team/3/
+Accept:application/json
+Authorization:Basic Ansa:ansa@123
+
+###
+PUT http://127.0.0.1:8000/team/4/
+Content-Type:application/json
+Authorization:Basic Ansa:ansa@123
+
+{
+    "team_name": "Thunder Warriors",
+    "sport": "football",
+    "description": "Updated football team",
+    "team_capacity":11
+}
+
+###
+DELETE http://127.0.0.1:8000/team/3/ 
+Authorization:Basic Ansa:ansa@123
+
+
+###
+GET http://127.0.0.1:8000/team/4/members/
+Accept: application/json
+Authorization: Basic Ansa:ansa@123
+
+###
+POST http://127.0.0.1:8000/team/4/members/
+Content-Type: application/json
+Authorization: Basic Ansa:ansa@123
+
+{
+    "username":"John"
+}
+
+
+###
+GET http://127.0.0.1:8000/team/3/members/1/
+Accept: application/json
+Authorization: Basic Rahul:rahul@123
+
+###
+PUT http://127.0.0.1:8000/team/3/members/1/
+Content-Type: application/json
+Authorization: Basic Ansa:ansa@123
+
+{
+    "username":"Rani"
+}
+
+
+###
+DELETE http://127.0.0.1:8000/team/3/members/2/
+Authorization: Basic Ansa:ansa@123
+
+
+###
+DELETE http://127.0.0.1:8000/team/4/leave/
+Authorization: Basic Akbar:akbar@123
+
+
