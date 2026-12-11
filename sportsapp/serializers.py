@@ -7,6 +7,11 @@ class UserSerializer(serializers.ModelSerializer):
         model=User
         fields=['id','username','email','password']
         read_only_fields=['id']
+        extra_kwargs={
+            'password':{'write_only':True}
+        }
+            
+        
     def create(self,validated_data):
         return User.objects.create_user(**validated_data)
 
@@ -34,12 +39,16 @@ class TeamMemberSerializer(serializers.ModelSerializer):
         try:
             user=User.objects.get(username=value)
         except User.DoesNotExist:   # User.DoesNotExist is an exception type provided by Django's User model.
+            # Model_name.DoesNotExist is an built-in exception provided by Django for each model.
             raise serializers.ValidationError("This user is not registered...")
         team=self.context['team']
         if user==team.owner:
             raise serializers.ValidationError("Team owner cannot be added as a player!")
         if TeamMemberDb.objects.filter(player=user,team=team).exists():
             raise serializers.ValidationError("This user is already a team member")
+        member_count=TeamMemberDb.objects.filter(team=team).count()
+        if member_count>=team.team_capacity:   # We write >= instead of == bcoz..Count exceeds capacity → team is already overfull; don't allow more.
+            raise serializers.ValidationError("Team is full...")
         return value
 
     def create(self,validated_data):

@@ -3,9 +3,9 @@ POST http://127.0.0.1:8000/register/
 Content-Type:application/json
 
 {
-    "username":"Ann",
-    "email":"ann@gmail.com",
-    "password":"ann@123"
+    "username":"Manoj",
+    "email":"manoj@gmail.com",
+    "password":"manoj@123"
 }
 
 ###
@@ -14,23 +14,40 @@ Accept:application/json
 
 
 ###
+POST http://127.0.0.1:8000/login/ 
+Content-Type: application/json
+
+{
+    "username":"Ansa",
+    "password":"ansa@123"
+}
+
+###
+POST http://127.0.0.1:8000/refresh/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDAzNTU4LCJpYXQiOjE3OTcwMDMyNTgsImp0aSI6IjAxMjEyM2Q5ZDRhMTQ4YjM4NzhlM2FkYWY5NjM0MjllIiwidXNlcl9pZCI6IjEifQ.c-qQwoNNccTvxN-BXvngaVJ2_8BbFQ0ahQ4IRIzPp6Y
+
+{
+    "refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzA4OTY1OCwiaWF0IjoxNzk3MDAzMjU4LCJqdGkiOiI3OWE3YjJhYTE2ZWE0MWEzODM0ZGM2M2FmZWJlMzEwMyIsInVzZXJfaWQiOiIxIn0.f8wQqiBiSYqpzkkCcNBtF7o-aBWFZUWdAtSoOy_vF_M"
+}
+
+###
 GET http://127.0.0.1:8000/team/
 Accept:application/json
-Authorization:Basic Ann:ann@123
+Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDAzOTQxLCJpYXQiOjE3OTcwMDM2NDEsImp0aSI6IjY3OWI4OGI0YWMyNzRhN2U5NDFlMjFmZGZmMzBlNWQ2IiwidXNlcl9pZCI6IjEifQ.-V--3IR0VetYzyUVbyxpxfZfGPNOVSA6Jd3wFHdbxpk
 
 
 ###
 GET http://127.0.0.1:8000/team/football/
 Accept:application/json
-Authorization:Basic Ann:ann@123
+Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDAzNjAxLCJpYXQiOjE3OTcwMDMzMDEsImp0aSI6ImJkMzFkNmNiM2RjNjQ1M2ZhZTk4MDU4MTRkZWRkYzc1IiwidXNlcl9pZCI6IjEifQ.6fJF4lXSqYFtxfjwuKHKwJJbyJWJvNxGlwOhumTdbHk
 
 ###
 POST http://127.0.0.1:8000/team/
 Content-Type:application/json
-Authorization:Basic Ann:ann@123
-
+Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDAzNjAxLCJpYXQiOjE3OTcwMDMzMDEsImp0aSI6ImJkMzFkNmNiM2RjNjQ1M2ZhZTk4MDU4MTRkZWRkYzc1IiwidXNlcl9pZCI6IjEifQ.6fJF4lXSqYFtxfjwuKHKwJJbyJWJvNxGlwOhumTdbHk
 {
-    "team_name": "Ball busters",
+    "team_name": "Iron Ball",
     "sport": "football",
     "description": "Football team for local tournaments",
     "team_capacity": 5
@@ -40,12 +57,13 @@ Authorization:Basic Ann:ann@123
 ###
 GET http://127.0.0.1:8000/team/3/
 Accept:application/json
-Authorization:Basic Ansa:ansa@123
+Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2OTg5Mzg2LCJpYXQiOjE3OTY5ODkwODYsImp0aSI6Ijk4OTNhMzM2ODYxYzQ3ZTQ4N2IwYTUxZWJiNTFmMDgxIiwidXNlcl9pZCI6IjEifQ.xX2BprmCzWHlB6ZtkIBPzGwnUv2Tm3rbfidHDkKj7GY
+
 
 ###
 PUT http://127.0.0.1:8000/team/4/
 Content-Type:application/json
-Authorization:Basic Ansa:ansa@123
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA0MDczLCJpYXQiOjE3OTcwMDM3NzMsImp0aSI6IjM2N2EwZDNlZDI1ZjRmZGRiYTliYThhMzYyZTBmNDMxIiwidXNlcl9pZCI6IjEifQ.H6URQhWrwpVx0YLhlbAfcZcKPbs8cB6bPF2cpxeeRwk
 
 {
     "team_name": "Thunder Warriors",
@@ -56,46 +74,60 @@ Authorization:Basic Ansa:ansa@123
 
 ###
 DELETE http://127.0.0.1:8000/team/3/ 
-Authorization:Basic Ansa:ansa@123
+Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA0MDczLCJpYXQiOjE3OTcwMDM3NzMsImp0aSI6IjM2N2EwZDNlZDI1ZjRmZGRiYTliYThhMzYyZTBmNDMxIiwidXNlcl9pZCI6IjEifQ.H6URQhWrwpVx0YLhlbAfcZcKPbs8cB6bPF2cpxeeRwk
 
 
 ###
 GET http://127.0.0.1:8000/team/4/members/
 Accept: application/json
-Authorization: Basic Ansa:ansa@123
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA0NDQzLCJpYXQiOjE3OTcwMDQxNDMsImp0aSI6IjFhNGE4ZTdjMWU1MzRiMmJiMDNlMzBkYjJjOWU1MGVjIiwidXNlcl9pZCI6IjEifQ.WcNnZOCmhXNYEbFGInFN4ARsg4AaYCDnTI0fVeIWZ68
 
 ###
 POST http://127.0.0.1:8000/team/4/members/
 Content-Type: application/json
-Authorization: Basic Ansa:ansa@123
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA0MDczLCJpYXQiOjE3OTcwMDM3NzMsImp0aSI6IjM2N2EwZDNlZDI1ZjRmZGRiYTliYThhMzYyZTBmNDMxIiwidXNlcl9pZCI6IjEifQ.H6URQhWrwpVx0YLhlbAfcZcKPbs8cB6bPF2cpxeeRwk
 
 {
-    "username":"John"
+    "username":"Arya"
 }
 
 
 ###
-GET http://127.0.0.1:8000/team/3/members/1/
-Accept: application/json
-Authorization: Basic Rahul:rahul@123
+POST http://127.0.0.1:8000/team/4/join/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA0NDQzLCJpYXQiOjE3OTcwMDQxNDMsImp0aSI6IjFhNGE4ZTdjMWU1MzRiMmJiMDNlMzBkYjJjOWU1MGVjIiwidXNlcl9pZCI6IjEifQ.WcNnZOCmhXNYEbFGInFN4ARsg4AaYCDnTI0fVeIWZ68
 
 ###
-PUT http://127.0.0.1:8000/team/3/members/1/
+GET http://127.0.0.1:8000/team/4/members/3/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA0NDQzLCJpYXQiOjE3OTcwMDQxNDMsImp0aSI6IjFhNGE4ZTdjMWU1MzRiMmJiMDNlMzBkYjJjOWU1MGVjIiwidXNlcl9pZCI6IjEifQ.WcNnZOCmhXNYEbFGInFN4ARsg4AaYCDnTI0fVeIWZ68
+
+###
+PUT http://127.0.0.1:8000/team/4/members/3/
 Content-Type: application/json
-Authorization: Basic Ansa:ansa@123
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA0NDQzLCJpYXQiOjE3OTcwMDQxNDMsImp0aSI6IjFhNGE4ZTdjMWU1MzRiMmJiMDNlMzBkYjJjOWU1MGVjIiwidXNlcl9pZCI6IjEifQ.WcNnZOCmhXNYEbFGInFN4ARsg4AaYCDnTI0fVeIWZ68
 
 {
-    "username":"Rani"
+    "username":"Arya"
 }
 
 
 ###
 DELETE http://127.0.0.1:8000/team/3/members/2/
-Authorization: Basic Ansa:ansa@123
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA0NDQzLCJpYXQiOjE3OTcwMDQxNDMsImp0aSI6IjFhNGE4ZTdjMWU1MzRiMmJiMDNlMzBkYjJjOWU1MGVjIiwidXNlcl9pZCI6IjEifQ.WcNnZOCmhXNYEbFGInFN4ARsg4AaYCDnTI0fVeIWZ68
 
 
 ###
 DELETE http://127.0.0.1:8000/team/4/leave/
-Authorization: Basic Akbar:akbar@123
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA0NDQzLCJpYXQiOjE3OTcwMDQxNDMsImp0aSI6IjFhNGE4ZTdjMWU1MzRiMmJiMDNlMzBkYjJjOWU1MGVjIiwidXNlcl9pZCI6IjEifQ.WcNnZOCmhXNYEbFGInFN4ARsg4AaYCDnTI0fVeIWZ68
 
 
+
+###
+POST http://127.0.0.1:8000/logout/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA3OTY2LCJpYXQiOjE3OTcwMDc2NjYsImp0aSI6IjE5ODQ2ZDQ4OGM5MzRlYmVhOTE4NTFkNDcxOWVlYWU1IiwidXNlcl9pZCI6IjEifQ.EyEHLxDRyY5GFY31ww6tS6LwN_g_zYvekpiJUWRdhU0
+
+{
+    "refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzA5NDA5NCwiaWF0IjoxNzk3MDA3Njk0LCJqdGkiOiJhNDkwYmQ0MmVlNjQ0OTFiODQ0ZDE5MWVjNzBkN2E4ZCIsInVzZXJfaWQiOiIxIn0.TptHPbWVrS0mHzvTCSKemheNZSklSwoy-pSoXMAIwyE"
+}

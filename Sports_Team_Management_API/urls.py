@@ -17,14 +17,19 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from sportsapp import views
+from rest_framework_simplejwt.views import TokenObtainPairView,TokenRefreshView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('register/',views.SignUpView.as_view()),
+    path('login/',TokenObtainPairView.as_view()),
+    path('refresh/',TokenRefreshView.as_view()),
     path('team/',views.TeamListCreateView.as_view()),
-    path('team/<str:sport>/',views.TeamListCreateView.as_view()),
     path('team/<int:pk>/',views.TeamRetrieveUpdateDeleteView.as_view()),
+    path('team/<str:sport>/',views.TeamListCreateView.as_view()),
     path('team/<int:team_id>/members/',views.TeamMemberListCreateView.as_view()),
+    path('team/<int:team_id>/join/',views.JoinTeamView.as_view()),
     path('team/<int:team_id>/members/<int:pk>/',views.TeamMemberRetriveUpdateDeleteView.as_view()),
-    path('team/<int:team_id>/leave/',views.TeamLeavingView.as_view())
+    path('team/<int:team_id>/leave/',views.TeamLeavingView.as_view()),
+    path('logout/',views.LogOutView.as_view())
 ]

@@ -6,6 +6,7 @@ from django.contrib.auth.models import User
 from sportsapp.models import TeamDb,TeamMemberDb
 from rest_framework import authentication,permissions
 from rest_framework.exceptions import PermissionDenied
+from rest_framework_simplejwt.tokens import RefreshToken
 
 class SignUpView(APIView):
     def post(self,request):
@@ -24,34 +25,33 @@ class SignUpView(APIView):
         serializer_instance=UserSerializer(qs,many=True)
         return Response(data=serializer_instance.data)
 
+
+
 class TeamListCreateView(APIView):
-    authentication_classes=[authentication.BasicAuthentication]
     permission_classes=[permissions.IsAuthenticated]
     def get(self,request,sport=None):
         if sport:
-            qs=TeamDb.objects.filter(sport=sport,owner=request.user)
-        else:
-            qs=TeamDb.objects.filter(owner=request.user)
+            qs=TeamDb.objects.filter(sport=sport)
+        else:  #or if sport is None:
+            qs=TeamDb.objects.all()
         serializer_instance=TeamSerializer(qs,many=True)
         return Response(data=serializer_instance.data)
 
     def post(self,request):
         form_data=request.data
         serializer_instance=TeamSerializer(data=form_data)
-        if serializer_instance.is_valid():
-            serializer_instance.save(owner=request.user)
-            return Response(data={
+        serializer_instance.is_valid(raise_exception=True)
+        serializer_instance.save(owner=request.user)
+        return Response(data={
                 "Message":"Sports team created successfully...",
                 "Your team details":serializer_instance.data
             })
-        else:
-            return Response(data=serializer_instance.errors)
+       
 
 class TeamRetrieveUpdateDeleteView(APIView):
+    permission_classes=[permissions.IsAuthenticated]
     def get(self,request,pk):
         team_obj=get_object_or_404(TeamDb,id=pk)
-        if team_obj.owner!=request.user:
-            raise PermissionDenied("Only team owner can access this team details..")
         serializer_instance=TeamSerializer(team_obj)
         return Response(data=serializer_instance.data)
     
@@ -61,14 +61,12 @@ class TeamRetrieveUpdateDeleteView(APIView):
             raise PermissionDenied("Only team owner can update this team details..")
         form_data=request.data
         serializer_instance=TeamSerializer(data=form_data,instance=team_obj)  
-        if serializer_instance.is_valid():
-            serializer_instance.save()
-            return Response(data={
+        serializer_instance.is_valid(raise_exception=True)
+        serializer_instance.save()
+        return Response(data={
                 "Message":"Updated successfully..",
                 "Updated details":serializer_instance.data
                 })
-        else:
-            return Response(data=serializer_instance.errors)
     
     def delete(self,request,pk):
         team_obj=get_object_or_404(TeamDb,id=pk)
@@ -79,14 +77,15 @@ class TeamRetrieveUpdateDeleteView(APIView):
             "Message":"Deleted successfully.."
         })
 
+
+# Owner adding Team members
 class TeamMemberListCreateView(APIView):
-    authentication_classes=[authentication.BasicAuthentication]
     permission_classes=[permissions.IsAuthenticated]
     def get(self,request,team_id):
         team_obj=get_object_or_404(TeamDb,id=team_id)
         players=TeamMemberDb.objects.filter(team=team_obj) #players is a QuerySet containing multiple TeamMemberDb records. You cannot access .player directly on that QuerySet like this to check membership.
         is_owner=team_obj.owner==request.user
-        is_player=TeamMemberDb.objects.filter(team=team_obj,player=request.user)
+        is_player=TeamMemberDb.objects.filter(team=team_obj,player=request.user).exists()
         if not (is_owner or is_player):
             raise PermissionDenied("Only team owner or players can access the team members...")
         serializer_instance=TeamMemberSerializer(players,many=True)
@@ -97,9 +96,6 @@ class TeamMemberListCreateView(APIView):
         team_obj=get_object_or_404(TeamDb,id=team_id)
         if team_obj.owner!=request.user:
             raise PermissionDenied("Only owner can add the team members...")
-        team_members=TeamMemberDb.objects.filter(team=team_obj)
-        if team_members.count()>=team_obj.team_capacity:   # We write >= instead of == bcoz..Count exceeds capacity → team is already overfull; don't allow more.
-            raise PermissionDenied("Team is full. You cannot add more members..")
         form_data=request.data
         serializer_instance=TeamMemberSerializer(data=form_data,context={'team':team_obj}) 
 # context is the name of a DRF serializer parameter used to pass extra information from the view to the serializer.
@@ -109,7 +105,24 @@ class TeamMemberListCreateView(APIView):
         else:
             return Response(data=serializer_instance.errors)
 
+
+# Self-Join Team
+class JoinTeamView(APIView):
+    permission_classes=[permissions.IsAuthenticated]
+    def post(self,request,team_id):
+        team_obj=get_object_or_404(TeamDb,id=team_id)
+        serializer_instance=TeamMemberSerializer(data={'username':request.user.username},context={'team':team_obj})
+        serializer_instance.is_valid(raise_exception=True)
+        serializer_instance.save()
+        return Response(data={
+            "Message":"Joined the team successfully...",
+            "Details":serializer_instance.data
+        })
+            
+
+
 class TeamMemberRetriveUpdateDeleteView(APIView):
+    permission_classes=[permissions.IsAuthenticated]
     def get(self,request,team_id,pk):
         team_obj=get_object_or_404(TeamDb,id=team_id)
         player_obj=get_object_or_404(TeamMemberDb,id=pk,team=team_obj)
@@ -147,7 +160,6 @@ class TeamMemberRetriveUpdateDeleteView(APIView):
         })
 
 class TeamLeavingView(APIView):
-    authentication_classes=[authentication.BasicAuthentication]
     permission_classes=[permissions.IsAuthenticated]
     def delete(self,request,team_id):
         team_obj=get_object_or_404(TeamDb,id=team_id)
@@ -156,6 +168,23 @@ class TeamLeavingView(APIView):
         return Response(data={
             "Message":"You have left the team successfully..."
         })
+
+
+class LogOutView(APIView):
+    permission_classes=[permissions.IsAuthenticated]
+    def post(self,request):
+        try:
+            refresh_token=request.data.get('refresh')
+            token=RefreshToken(refresh_token)
+            token.blacklist()
+            return Response(data={
+                "Message":"Logout Successfully.."
+            })
+        except Exception:
+            return Response({
+                "Error":"Invalid Refresh Token"
+            })
+
 
 
 
